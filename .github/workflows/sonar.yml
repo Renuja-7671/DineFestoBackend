@@ -7,17 +7,23 @@ on:
     types: [opened, synchronize, reopened]
   workflow_dispatch:
 
+# Least privilege: the workflow only needs to read the code
+permissions:
+  contents: read
+
 jobs:
   sonarqube:
     name: SonarQube Cloud Scan
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        # Pinned to the full commit SHA of actions/checkout v6.1.0
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v8.3.0
+        # Pinned to the full commit SHA of SonarSource/sonarqube-scan-action v8.3.0
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
